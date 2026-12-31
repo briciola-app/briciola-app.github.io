@@ -24,6 +24,9 @@ body:not(.tornata) #uno .b,.tornata #due .b{background:var(--rosa);color:var(--s
 .tornata #uno p{display:none}.tornata #uno h2{margin-bottom:12px}
 .nota{color:var(--soft);font-size:1.06rem;margin-top:16px}.nota a{color:var(--rosa)}
 .altro{display:none}.android ol,.android .due{display:none}.android .altro{display:block}
+.voto{background:var(--card);border:2px solid var(--line);border-radius:3px;padding:16px 18px 18px;margin-bottom:4px}
+.voto .scelte{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.voto button{font:inherit;background:none;cursor:pointer;width:100%}
+.voto button:first-child{background:var(--rosa);color:var(--su-rosa)}.voto button:focus-visible{outline:3px solid var(--rosa);outline-offset:4px}
 </style>
 </head><body><main>
 <div class="capo"><h1><span class="vh">Briciola</span><svg class="m" viewBox="0 -106 322 146" aria-hidden="true" style="aspect-ratio:322/146"><g transform="translate(4 0) rotate(0)" fill="none" stroke="currentColor" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(-1.1 -0.8) rotate(1.43) scale(0.9840)" d="M9.9 -92.8C8.2 -60.6 9.3 -29.3 9.9 0.4M4.3 -90.5C30.4 -99.9 48.7 -84.2 39.3 -65.6C35.5 -56.5 21.2 -51.5 11.9 -51.8C33.3 -53.4 53.5 -42.1 47.7 -19.1C42.5 -0.9 21.1 1.8 5.2 -0.9"/><path transform="translate(57.9 -0.4) rotate(1.49) scale(1.0010)" d="M7.3 -48.8C9.2 -29.7 7.1 -14.7 6.4 -0.0M8.2 -25.8C11.3 -42.1 21.4 -52.9 33.8 -45.3"/><path transform="translate(94.9 1.0) rotate(0.41) scale(1.0105)" d="M9.3 -46.0C8.9 -30.8 6.6 -12.4 12.4 -1.0M8.4 -69.5L11.3 -65.8"/><path transform="translate(117.8 -0.2) rotate(-0.08) scale(0.9875)" d="M35.8 -40.9C27.7 -55.2 5.8 -47.6 5.6 -21.6C5.0 5.1 26.3 3.4 36.5 -9.5"/><path transform="translate(160.1 0.4) rotate(-0.31) scale(1.0067)" d="M8.7 -46.5C8.7 -29.3 7.9 -12.1 11.6 -0.5M8.5 -68.7L9.6 -65.4"/><path transform="translate(182.6 -2.0) rotate(0.46) scale(0.9842)" d="M25.8 -48.2C8.6 -51.5 4.2 -33.7 4.6 -21.0C7.0 5.6 37.5 3.8 41.0 -21.9C40.4 -42.0 31.0 -51.0 20.0 -47.6"/><path transform="translate(232.2 -1.4) rotate(-1.41) scale(0.9872)" d="M8.5 -97.3C6.7 -60.9 4.1 -18.9 12.5 -0.3"/><path transform="translate(255.0 -1.3) rotate(0.62) scale(1.0231)" d="M38.3 -44.0C27.5 -55.6 6.0 -49.5 5.9 -23.6C5.2 4.1 28.2 2.6 36.3 -19.0M38.6 -47.5C38.0 -29.8 35.9 -7.4 45.3 -1.1"/></g></svg></h1><div class="cane" aria-hidden="true"><svg viewBox="-24 -4 140 50" aria-hidden="true"><defs><filter id="mano" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -36,24 +39,42 @@ body:not(.tornata) #uno .b,.tornata #due .b{background:var(--rosa);color:var(--s
 <path d="M60 8Q55 14 58 25Q63 26 64 19Q64 11 60 8Z" fill="#6b3a22"/><ellipse cx="81.2" cy="14.4" rx="2" ry="1.8" fill="#29140f"/><circle cx="69" cy="10.6" r="1.6" fill="#29140f"/></g></g><path d="M-14 39.4C20 38.4 70 40.4 108 39.2" fill="none" stroke="var(--tratto)" stroke-width="1.1" stroke-linecap="round"/></svg></div></div>
 <p class="frase due" id="frase" role="status">Provala prima che esca: sono due passi.</p>
 <p class="frase altro">Per ora Briciola è solo per iPhone. Se conosci chi ne ha uno, faglielo provare.</p>
+<div class="voto altro" id="voto"><h2>Ti piacerebbe provarla su Android?</h2><p id="grazie" role="status" hidden>Grazie, segnato!</p>
+<div class="scelte" id="scelte"><button class="b" type="button" data-voto="si">Sì</button><button class="b" type="button" data-voto="no">No</button></div>
+<p class="nota">È solo una domanda, per capire quante siete: non è una promessa e non ti chiediamo nient'altro.</p></div>
 <ol>
-<li id="uno"><h2>1. Installa TestFlight</h2><p>È l'app di Apple per provare le app in anteprima. Quando è installata, <strong>torna qui</strong>.</p><a class="b" href="https://apps.apple.com/it/app/testflight/id899247664">Scarica TestFlight</a></li>
-<li id="due"><h2>2. Prendi Briciola</h2><p>Si apre TestFlight: tocca <strong>Accetta</strong>, poi <strong>Installa</strong>.</p><a class="b" href="https://testflight.apple.com/join/6SPKMj2M">Apri Briciola</a></li>
+<li id="uno"><h2>1. Installa TestFlight</h2><p>È l'app di Apple per provare le app in anteprima. Quando è installata, <strong>torna qui</strong>.</p><a class="b" href="https://apps.apple.com/it/app/testflight/id899247664" data-goatcounter-click="tocca-testflight" data-goatcounter-title="Scarica TestFlight">Scarica TestFlight</a></li>
+<li id="due"><h2>2. Prendi Briciola</h2><p>Si apre TestFlight: tocca <strong>Accetta</strong>, poi <strong>Installa</strong>.</p><a class="b" href="https://testflight.apple.com/join/6SPKMj2M" data-goatcounter-click="tocca-briciola" data-goatcounter-title="Apri Briciola">Apri Briciola</a></li>
 </ol>
 <p class="nota due">Per tornare qui, riavvicina il telefono o riapri il browser. Se hai già TestFlight, vai al passo 2.</p>
-<p class="nota">È una versione di prova e può sbagliare: non è un contraccettivo e non sostituisce il medico. Se prendi la pillola, tieni anche la tua sveglia di sempre.</p>
+<p class="nota">È una versione di prova: aiutaci a trovare quello che non va. Per i primi giorni tieni anche la tua sveglia di sempre, finché non hai visto suonare quella di Briciola. Briciola non sostituisce il medico e il calendario non è un contraccettivo.</p>
 <p class="nota">Serve un iPhone con iOS 17 o successivo. Dubbi? <a href="mailto:briciola.app@gmail.com">briciola.app@gmail.com</a></p>
+<p class="nota">Contiamo quante volte si apre questa pagina, in forma anonima e senza cookie. Non sappiamo chi sei.</p>
 </main>
 <script>
 // dopo il passo 1, chi torna trova il passo 2 in evidenza. Anche se riavvicina il telefono: il ricordo sta
 // solo nel suo browser, dura un giorno e non va da nessuna parte.
 (function(){
   var b=document.body,k='passo';
-  if(/Android/i.test(navigator.userAgent))b.classList.add('android');
+  var ua=navigator.userAgent,tipo=/Android/i.test(ua)?'android':/iPhone|iPod/i.test(ua)?'iphone':'altro';
+  if(tipo=='android')b.classList.add('android');
+  // conteggio anonimo: una riga per tipo di telefono (ciao-iphone, ciao-android, ciao-altro)
+  window.goatcounter={path:'ciao-'+tipo,title:'Pagina del chip · '+tipo};
+  // sondaggio per Android: un tocco, un solo voto per browser, nessun dato oltre a sì o no
+  var kv='voto';
+  function chiudi(){document.getElementById('scelte').hidden=true;document.getElementById('grazie').hidden=false}
+  try{if(localStorage.getItem(kv))chiudi()}catch(e){}
+  [].forEach.call(document.querySelectorAll('[data-voto]'),function(el){el.addEventListener('click',function(){
+    var v=el.getAttribute('data-voto');
+    if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'android-'+v,title:'Provarla su Android: '+v,event:true});
+    try{localStorage.setItem(kv,v)}catch(e){}
+    chiudi();
+  })});
   function leggi(){try{var t=+localStorage.getItem(k);if(t&&Date.now()-t<864e5)return true;localStorage.removeItem(k)}catch(e){}return false}
   function tornata(){if(!leggi())return;b.classList.add('tornata');document.getElementById('frase').textContent='Bentornata! Se TestFlight è installata, tocca «Apri Briciola».'}
   document.querySelector('#uno .b').addEventListener('click',function(){try{localStorage.setItem(k,Date.now())}catch(e){}});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)tornata()});
   addEventListener('pageshow',tornata);
 })();
-</script></body></html>
+</script>
+<script data-goatcounter="https://briciola.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
